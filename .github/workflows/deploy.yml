@@ -19,8 +19,8 @@ jobs:
           AFFILIATE_URL: ${{ vars.AFFILIATE_URL }}
           PRODUCT_URL: ${{ vars.PRODUCT_URL }}
           FORM_URL: ${{ vars.FORM_URL }}
-      - uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=goldsite --branch=main
+      - run: ls dist
+      - run: npx wrangler@latest pages deploy dist --project-name=goldsite --branch=main
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
